@@ -1,0 +1,22 @@
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* 按钮和标题之间的间距 */
+}
+
+.app-name {
+    margin: 0; /* 移除默认 margin */
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.login-title {
+    color: #333; /* 根据需求设置标题颜色 */
+}
