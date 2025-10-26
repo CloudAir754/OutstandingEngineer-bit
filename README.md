@@ -118,3 +118,17 @@ backend_influenceEvaluation 整个项目未整理
 frontEnd 以下模块未整理
 - pages
     - Archievement【暂时不整理】
+
+
+## 补充
+### db_test
+
+安装方法
+```
+npm install
+```
+运行方法
+```
+node xxx.js
+Get-Content .\database_schema.sql -Encoding UTF8 | mysql -u root -p --default-character-set=utf8mb4
+```
