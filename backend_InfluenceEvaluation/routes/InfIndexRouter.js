@@ -1,14 +1,9 @@
 const express = require('express');
 const pool = require("../config/db")
 const router = express.Router();
-const { getUserLevels, getCommunityId } = require('../utils/dbUtils');
+const {getUserLevels, getCommunityId} = require('../utils/dbUtils');
 
-/**
- * POST 请求处理函数：获取指定社群中影响力排名前 10 的用户列表。
- * 
- * @param {Object} req - Express 请求对象，body 中应包含 area 字段表示社群名称。
- * @param {Object} res - Express 响应对象，用于返回 JSON 数据。
- */
+// POST 请求：获取社群影响力最高的前 10 用户
 router.post('/index/influence', async (req, res) => {
     const { area } = req.body;
 
@@ -19,14 +14,12 @@ router.post('/index/influence', async (req, res) => {
     try {
         // 1. 查询 community_id
         const communityQuery = `
-            SELECT community_id
-            FROM community
-            WHERE name LIKE ?
-            LIMIT 1
-            `;
+      SELECT community_id
+      FROM community
+      WHERE name LIKE ?
+      LIMIT 1
+    `;
         const [communityResults] = await pool.execute(communityQuery, [`%${area}%`]);
-
-        console.log(communityResults);
 
         if (communityResults.length === 0) {
             return res.status(404).json({ message: '未找到符合条件的社群' });
@@ -44,8 +37,6 @@ router.post('/index/influence', async (req, res) => {
           LIMIT 10
         `;
         const [influenceResults] = await pool.execute(influenceQuery, [communityId]);
-
-        console.log(influenceResults);
 
         if (influenceResults.length === 0) {
             return res.status(200).json({ code: 200, message: 'success', data: { user_influence_most: [] } });
@@ -87,12 +78,7 @@ router.post('/index/influence', async (req, res) => {
     }
 });
 
-/**
- * POST 请求处理函数：获取指定社群中最近一周影响力增长最快的前 10 名用户。
- * 
- * @param {Object} req - Express 请求对象，body 中应包含 area 字段表示社群名称。
- * @param {Object} res - Express 响应对象，用于返回 JSON 数据。
- */
+// POST 请求：获取社群影响力一周增长最快的前 10 用户
 router.post('/index/increase', async (req, res) => {
     const { area } = req.body;
 
@@ -182,12 +168,7 @@ router.post('/index/increase', async (req, res) => {
     }
 });
 
-/**
- * POST 请求处理函数：获取指定社群中最近一周影响力下降最快的前 10 名用户。
- * 
- * @param {Object} req - Express 请求对象，body 中应包含 area 字段表示社群名称。
- * @param {Object} res - Express 响应对象，用于返回 JSON 数据。
- */
+// POST 请求：获取社群影响力一周下降最快的前 10 用户
 router.post('/index/decrease', async (req, res) => {
     const { area } = req.body;
 
@@ -199,7 +180,7 @@ router.post('/index/decrease', async (req, res) => {
         // 1. 获取 community_id
         const communityId = await getCommunityId(area);
 
-        // 2. 查询近一周增长最快的用户（按升序排序）
+        // 2. 查询近一周增长最快的用户
         const influenceQuery = `
             SELECT 
                 user_id,
@@ -268,7 +249,7 @@ router.post('/index/decrease', async (req, res) => {
             code: 200,
             message: 'success',
             data: {
-                user_influence_decrease_most: userInfluenceArray,
+                user_influence_increase_most: userInfluenceArray,
             },
         });
     } catch (error) {

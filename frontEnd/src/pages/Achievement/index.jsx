@@ -6,54 +6,24 @@ import config from '../../config/serverConfig.js';
 
 const { Text } = Typography;
 
-/**
- * 成就页面组件
- * 
- * 该组件用于展示用户的成就信息，通过调用后端接口获取成就数据并以卡片形式展示
- * 每个成就包含图标、名称、达成条件和已达成人数等信息
- * 
- * @returns {JSX.Element} 返回成就页面的 JSX 元素
- */
 const AchievementsPage = () => {
-    // 存储从后端获取的成就数据
     const [achievements, setAchievements] = useState([]);
 
-    /**
-     * 组件挂载时获取成就数据
-     * 
-     * 使用 useEffect 钩子在组件首次加载时发起 HTTP 请求，
-     * 获取成就列表数据并更新到状态中
-     */
+    // 获取成就数据
     useEffect(() => {
-        /**
-         * 异步获取成就数据的函数
-         * 
-         * 向服务器发送 GET 请求获取成就数据，如果请求成功则更新状态中的成就列表
-         * 如果请求失败则在控制台输出错误信息
-         */
         const fetchAchievements = async () => {
             try {
-                // 发起 HTTP GET 请求获取成就数据
                 const response = await axios.get(`${config.serverURL}/achievements`);
-                // 判断响应状态码是否为 200（成功）
                 if (response.data.code === 200) {
-                    // 更新成就数据状态
                     setAchievements(response.data.data.achievements);
                 }
             } catch (error) {
-                // 输出错误信息到控制台
                 console.error('获取成就数据失败:', error);
             }
         };
-        // 调用异步函数获取成就数据
         fetchAchievements();
     }, []);
 
-    /**
-     * 渲染成就卡片列表
-     * 
-     * 遍历成就数组，为每个成就生成一个卡片组件，展示成就的详细信息
-     */
     return (
         <div style={{ padding: '20px', backgroundColor: '#f5f5f5' }}>
             <Row gutter={[16, 16]}>
@@ -68,23 +38,21 @@ const AchievementsPage = () => {
                             }}
                         >
                             <Row align="middle">
-                                {/* 左侧图标区域 */}
+                                {/* 左侧图标 */}
                                 <Col span={3}>
                                     <TrophyOutlined style={{ fontSize: '60px', color: '#1890ff' }} />
                                 </Col>
-                                {/* 成就名称区域 */}
+                                {/* 右侧名称和内容 */}
                                 <Col span={5}>
                                     <h1 style={{ margin: 0, fontWeight: 'bold', color: 'red', fontSize: '20px' }}>
                                         {achievement.name}
                                     </h1>
                                 </Col>
-                                {/* 成就条件描述区域 */}
                                 <Col span={10}>
                                     <p style={{ margin: '5px 0 0', fontSize: '16px', lineHeight: '1.5' }}>
                                         {achievement.criteria}
                                     </p>
                                 </Col>
-                                {/* 达成人数统计区域 */}
                                 <Col span={4}>
                                     <Text type="secondary" level={3}>达成该成就的人数:{achievement.achieved_people}</Text>
                                 </Col>

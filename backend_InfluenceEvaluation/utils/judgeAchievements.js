@@ -1,33 +1,20 @@
 const pool = require("../config/db")
 
-/**
- * 判定与用户当天数据相关的成就（如评论数、点赞数）
- * @param {string|number} communityId - 社群ID
- * @param {Object} user - 用户对象，需包含 userid, comments, likes 字段
- * @returns {Promise<void>}
- */
+//与用户当天数据有关的成就判定
 async function judgeAchievements(communityId, user){
     await judgeAch2(communityId, user);
     await judgeAch3(communityId, user);
 }
 
-/**
- * 判定与用户在社群中影响力排名相关的成就
- * @param {string|number} communityId - 社群ID
- * @returns {Promise<void>}
- */
+//与用户在社群影响力排名的成就判定
 async function judgeInfluenceAchievements(communityId){
     await judgeAch1(communityId);
 }
 
-/**
- * 判定成就“备受瞩目”：当日社群影响力最高的用户获得该成就
- * @param {string|number} communityId - 社群ID
- * @returns {Promise<void>}
- */
+// 判定成就“备受瞩目”
 async function judgeAch1(communityId) {
     try {
-        // 查询某社群按影响力降序排列的用户数据，并取第一名
+        // 查询某社群按影响力降序排列的用户数据
         const query = `
             SELECT user_id 
             FROM UserCommunityInfluence 
@@ -38,7 +25,7 @@ async function judgeAch1(communityId) {
         const [rows] = await pool.execute(query, [communityId]);
 
         if (rows.length > 0) {
-            // 用户是影响力最高者，更新其成就记录状态
+            // 用户是影响力最高者，更新 UserAchievementRecord
             let userid = rows[0].user_id;
 
             const updateQuery = `
@@ -54,17 +41,12 @@ async function judgeAch1(communityId) {
     }
 }
 
-/**
- * 判定成就“乐于交流”：用户单日评论数超过10条时获得该成就
- * @param {string|number} communityId - 社群ID
- * @param {Object} user - 用户信息对象，必须包括 userid 和 comments 属性
- * @returns {Promise<void>}
- */
+// 判定成就“乐于交流”
 async function judgeAch2(communityId, user) {
     try {
         let { userid, comments } = user;
         if (comments > 10) {
-            // 更新用户成就记录为已完成状态
+            // 用户评论数大于10，更新 UserAchievementRecord
             const updateQuery = `
                 UPDATE UserAchievementRecord
                 SET achieved = TRUE, achievement_date = NOW()
@@ -78,17 +60,12 @@ async function judgeAch2(communityId, user) {
     }
 }
 
-/**
- * 判定成就“有口皆碑”：用户单日点赞数超过1000时获得该成就
- * @param {string|number} communityId - 社群ID
- * @param {Object} user - 用户信息对象，必须包括 userid 和 likes 属性
- * @returns {Promise<void>}
- */
+// 判定成就“有口皆碑”
 async function judgeAch3(communityId, user) {
     try {
         let { userid, likes } = user;
         if (likes > 1000) {
-            // 更新用户成就记录为已完成状态
+            // 用户单日点赞数大于1000，更新 UserAchievementRecord
             const updateQuery = `
                 UPDATE UserAchievementRecord
                 SET achieved = TRUE, achievement_date = NOW()

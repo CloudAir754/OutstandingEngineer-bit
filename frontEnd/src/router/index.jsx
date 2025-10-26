@@ -6,12 +6,7 @@ import ResetPassword from "../pages/ResetPassword/index.jsx";
 import Main from "../pages/Main/index.jsx";
 import AchievementsPage from "../pages/Achievement/index.jsx";
 
-/**
- * 创建应用的路由配置对象
- * 使用react-router-dom的createBrowserRouter方法配置应用的所有路由
- * 包含主页面路由和登录页面路由，主页面下包含多个子路由
- * @returns {Router} 返回配置好的路由器对象
- */
+
 const router = createBrowserRouter([
     {
         path: "/",

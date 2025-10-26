@@ -1,4 +1,3 @@
-// 不同等级的定义
 export const levelConfig = [
     { level: 1, title: '菜鸟', daysRequired: 1 },
     { level: 2, title: '青铜', daysRequired: 7 },

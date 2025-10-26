@@ -2,8 +2,6 @@ import React from 'react';
 import { Line } from '@ant-design/charts';
 
 const DemoLine = () => {
-    // 这个data是硬编码的，后期需要考虑移除这个硬编码问题
-    // 撕，好像也没有地方使用了这个Demo类
     const data = [
         {
             date: '2018/8/1',

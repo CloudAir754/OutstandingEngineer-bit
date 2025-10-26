@@ -1,12 +1,5 @@
 const faker = require('faker');
 
-
-/**
- * 生成用户数据，调整点赞与点踩比例：80%用户保持10:1比例，其余存在异常值。
- * @param {string} area 地区
- * @param {number} communitySize 社群大小
- * @returns {object[]} 用户数据（数组）
- */
 const generateUserData = (area, communitySize) => {
     const users = [];
     const usedIds = new Set(); // 记录已生成的唯一ID
@@ -21,14 +14,12 @@ const generateUserData = (area, communitySize) => {
         } while (usedIds.has(userid));
         usedIds.add(userid); // 记录生成的ID
 
-        // 生成发帖量、阅读量、点赞数、点踩数、评论数（某个人的个人数据）
-        const postCount = faker.datatype.number({ min: 0, max: communitySize * 100 });
+        const postCount = faker.datatype.number({ min: 0, max: communitySize*100 });
         const readCount = faker.datatype.number({ min: postCount * 10, max: postCount * 100 });
         const likeCount = Math.floor(faker.datatype.number({ min: postCount * 1, max: postCount * 10 }));
         const treadCount = Math.floor(faker.datatype.number({ min: 0, max: postCount * 2 }));
         const commentCount = faker.datatype.number({ min: 0, max: readCount * 0.2 });
 
-        // 生成用户数据，向user数组里添加用户对象
         users.push({
             userid, // 使用唯一ID
             post: postCount,
@@ -61,15 +52,6 @@ const generateUserData = (area, communitySize) => {
 };
 
 
-/**
- * 根据影响力生成用户数据，调整点赞与点踩比例：80%用户保持10:1比例，其余存在异常值。
- * 这个函数好像没有被其他项目引用，可能是废案
- * @param {string} area 地区
- * @param {number} communitySize 社群大小
- * @param {number} targetInfluence 目标影响力
- * @param {number} targetCount 目标数量
- * @returns {object[]} 用户数据（数组）
- */
 const generateUserDataByInfluence = (area, communitySize, targetInfluence, targetCount) => {
     const users = [];
     const usedIds = new Set(); // 记录已生成的唯一ID
@@ -158,12 +140,10 @@ const generateUserDataByInfluence = (area, communitySize, targetInfluence, targe
     return users;
 };
 
-// 测试生成，这个会导致数据意外生成（捂脸，我不需要）
-// const result = generateUserData("Tech", 100, 50, 10);
-// console.log(result);
+// 测试生成
+const result = generateUserData("Tech", 100, 50, 10);
+console.log(result);
 
-/* 这段代码是Node.js模块的导出语句，功能是：
-    将[generateUserData]和[generateUserDataByInfluence]两个函数作为模块接口暴露出去，
-    供其他文件通过require()引入使用。这是CommonJS模块系统的标准导出方式。
-*/
-module.exports = { generateUserData, generateUserDataByInfluence };
+
+
+module.exports = { generateUserData,generateUserDataByInfluence };

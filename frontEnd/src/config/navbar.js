@@ -36,5 +36,3 @@ export default [
         ],
     },
 ];
-// 默认导出，即使文件中没有显式的 navBarConfig 变量定义，也可以在导入时自定义名称
-// 导入的 navBarConfig 是对 navbar.js 默认导出内容的引用别名
