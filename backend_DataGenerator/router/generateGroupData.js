@@ -1,4 +1,3 @@
-const { ar } = require('faker/lib/locales');
 const { generateUserData } = require('../utils/generateData'); 
 const express = require('express');
 
